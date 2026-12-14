@@ -17,14 +17,6 @@ Kobo's public support article (updated Oct 28, 2026) describes reports of missin
 3. For real SQLite import, install Python 3.10+ if needed. In a terminal inside this folder run `python server.py` (Windows: `py server.py` also works).
 4. Open http://127.0.0.1:8765. Stop the local server with Ctrl+C.
 
-## 90-second interview demo
-1. Overview: explain the problem and the distinction between the synthetic demo and real imports.
-2. Compare snapshots: five findings appear: one missing book, reduced reading progress and time, and two missing annotations.
-3. Select High severity to focus on the potentially most impactful findings. Click **View saved text** on a missing annotation.
-4. Export the before snapshot and notes; export the comparison report for QA/support handoff.
-5. Open My library and switch between before and after. Show search and filters.
-6. Explain how the app never writes to the device; real import reads a copied SQLite database and requires the local server. The demo does not imply a real device defect.
-
 ## Real snapshot workflow
 - Copy `.kobo/KoboReader.sqlite` from your own eReader to a local folder while connected over USB. Do not edit the original. A raw copy may omit pending write-ahead log changes; this prototype does not import WAL sidecars. Safely eject following Kobo guidance.
 - Run the local server and choose the copy with **Import snapshot** (before). Export the JSON immediately to a safe location. Before/after labels describe the comparison slot; verify that the original copies represent the intended time points. `capturedAt` for SQLite imports is extraction time, not device capture time.
