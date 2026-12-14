@@ -1,0 +1,11 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {normalize,compare,demo}=require('../web/core.js');
+test('demo detects five expected findings',()=>{let [a,b]=demo();let d=compare(a,b);assert.equal(d.issues.length,5);assert.equal(d.issues.filter(x=>x.severity==='High').length,3);});
+test('identical snapshots have no findings',()=>{let [a]=demo();assert.equal(compare(a,a).issues.length,0)});
+test('increased progress is not a regression',()=>{let [a]=demo(),b=structuredClone(a);b.books[0].progress=100;assert.equal(compare(a,b).issues.length,0)});
+test('new books are counted separately',()=>{let [a]=demo(),b=structuredClone(a);b.books.push({...a.books[0],id:'new'});assert.equal(compare(a,b).added,1)});
+test('unknown progress is not treated as zero',()=>{let [a]=demo(),b=structuredClone(a);b.books[0].progress=null;assert.equal(compare(a,b).issues.length,0);assert.equal(compare(a,b).unknown,1)});
+test('missing notes table does not trigger false losses',()=>{let [a]=demo(),b=structuredClone(a);b.notes=[];b.notesAvailable=false;assert.equal(compare(a,b).issues.length,0);assert.equal(compare(a,b).notesComparable,false)});
+test('edited annotation is flagged',()=>{let [a]=demo(),b=structuredClone(a);b.notes[0].annotation='edited';assert.equal(compare(a,b).issues[0].kind,'Annotation changed')});
+test('duplicate ID rejected',()=>{let [a]=demo();a.books.push(a.books[0]);assert.throws(()=>normalize(a),/duplicate/)});
+test('invalid format rejected',()=>assert.throws(()=>normalize({version:2,books:[],notes:[]})));
+test('out of range progress normalized to null',()=>{let [a]=demo();a.books[0].progress=200;assert.equal(normalize(a).books[0].progress,null)});

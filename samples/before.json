@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "label": "Before update",
+  "capturedAt": "2026-12-12T09:00:00Z",
+  "books": [
+    {
+      "id": "local-1",
+      "title": "The quiet hour",
+      "author": "Elena Brooks",
+      "source": "local",
+      "progress": 68,
+      "seconds": 12600
+    },
+    {
+      "id": "store-2",
+      "title": "A little more wonder",
+      "author": "Maya Chen",
+      "source": "store",
+      "progress": 42,
+      "seconds": 8100
+    },
+    {
+      "id": "local-3",
+      "title": "Where the light lands",
+      "author": "Noah Ellis",
+      "source": "local",
+      "progress": 24,
+      "seconds": 3600
+    },
+    {
+      "id": "store-4",
+      "title": "The art of noticing",
+      "author": "Sam Rivera",
+      "source": "store",
+      "progress": 100,
+      "seconds": 24000
+    },
+    {
+      "id": "local-5",
+      "title": "Small worlds",
+      "author": "Amara James",
+      "source": "local",
+      "progress": 13,
+      "seconds": 1800
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "bookId": "local-1",
+      "text": "Make room for the quiet things.",
+      "annotation": "A reminder to slow down."
+    },
+    {
+      "id": "n2",
+      "bookId": "local-1",
+      "text": "Every page is a new beginning.",
+      "annotation": ""
+    },
+    {
+      "id": "n3",
+      "bookId": "store-2",
+      "text": "Curiosity makes the ordinary extraordinary.",
+      "annotation": ""
+    },
+    {
+      "id": "n4",
+      "bookId": "local-3",
+      "text": "Follow the light you have.",
+      "annotation": "Revisit this idea."
+    },
+    {
+      "id": "n5",
+      "bookId": "store-4",
+      "text": "Notice what is already here.",
+      "annotation": ""
+    },
+    {
+      "id": "n6",
+      "bookId": "local-5",
+      "text": "Small steps still count.",
+      "annotation": ""
+    }
+  ],
+  "notesAvailable": true,
+  "warnings": []
+}
